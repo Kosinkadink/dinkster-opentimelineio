@@ -5,6 +5,23 @@ The PyPI distribution is `dinkster-opentimelineio`; Python code still uses
 `import opentimelineio`. Do not install this distribution alongside upstream
 `opentimelineio`: they own the same import package and console commands.
 
+For the app, start with the [Dinkster guide](https://github.com/Kosinkadink/Dinkster).
+Do not add wheels by hand to a managed Dinkster environment.
+
+## Try the published wheel
+
+Use a fresh virtual environment with a [supported CPython](#wheel-matrix).
+These commands install a binary from PyPI and show both version numbers:
+
+```sh
+python -m pip install --only-binary=:all: dinkster-opentimelineio
+python -c "from importlib.metadata import version; import opentimelineio as otio; print(version('dinkster-opentimelineio'), otio.__version__)"
+```
+
+This checkout contains build scripts and pins, not an installable copy of
+OTIO. For packaging checks, use Python 3.14 as in CI and install `packaging`
+and `ruff` in a separate development environment.
+
 ## Versions and source
 
 `source.json` records the exact upstream repository, commit, original version
