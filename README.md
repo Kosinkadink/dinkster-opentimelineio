@@ -1,6 +1,8 @@
 # dinkster-opentimelineio
 
 Downstream binary builds of [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO).
+We build these wheels because [OpenTimelineIO 0.18.1](https://pypi.org/project/opentimelineio/0.18.1/#files)
+does not provide binaries for Dinkster's CPython 3.14 runtime or Windows ARM64.
 The PyPI distribution is `dinkster-opentimelineio`; Python code still uses
 `import opentimelineio`. Do not install this distribution alongside upstream
 `opentimelineio`: they own the same import package and console commands.
@@ -17,6 +19,9 @@ These commands install a binary from PyPI and show both version numbers:
 python -m pip install --only-binary=:all: dinkster-opentimelineio
 python -c "from importlib.metadata import version; import opentimelineio as otio; print(version('dinkster-opentimelineio'), otio.__version__)"
 ```
+
+For `0.19.0`, expect `0.19.0 0.19.0.dev1`. The first number identifies the
+wheel release; the second identifies the OTIO source it contains.
 
 This checkout contains build scripts and pins, not an installable copy of
 OTIO. For packaging checks, use Python 3.14 as in CI and install `packaging`
@@ -81,7 +86,7 @@ so repair and testing behavior stay synchronized.
    inspect all fifteen wheel identities, upstream tests and installed imports.
    Run local checks with `python -m unittest discover -s tests` (requires
    `packaging`), plus the repository's Python lint/format checks.
-4. After review and merge, confirm the pending publisher below is registered.
+4. After review and merge, confirm the trusted publisher below is registered.
    An authorized release operator pushes the version tag at the approved
    landed commit. Do not tag or publish merely to test the workflow.
 5. Inspect the tag run, GitHub release assets and PyPI files. Download binary
@@ -98,7 +103,7 @@ name/version overrides are packaging-only; upstream attribution is retained.
 
 ## Trusted publisher
 
-Register these names as the PyPI pending trusted publisher before the first tag:
+Check these values against the project's PyPI trusted publisher:
 
 | Field | Value |
 | --- | --- |
@@ -113,8 +118,13 @@ The publish job alone receives `id-token: write` and uses
 needed. Release assets are attached before the publication job runs; a failed
 publication does not erase built wheels or their provenance.
 
-## License
+## Acknowledgements and license
 
-OpenTimelineIO is Apache-2.0 licensed. Every release includes the upstream
-`LICENSE.txt` as `OpenTimelineIO-LICENSE.txt`; wheels retain upstream licensing
-and attribution.
+The Academy Software Foundation's OpenTimelineIO contributors provide the
+timeline model, serialization and Python bindings. Dinkster maintains this
+wheel build and platform matrix. Send packaging fixes and proposals here.
+
+OpenTimelineIO is Apache-2.0 licensed. The 0.19.0 wheels carry `LICENSE.txt`
+and `NOTICE.txt`. The [GitHub release](https://github.com/Kosinkadink/dinkster-opentimelineio/releases/tag/v0.19.0)
+attaches `OpenTimelineIO-LICENSE.txt` separately. These notices describe
+OTIO; this repository has no separate license file for its build scripts.
